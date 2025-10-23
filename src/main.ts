@@ -6,15 +6,25 @@ import router from './router'
 import plugins from './plugins'
 import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
+import ConfirmationService from 'primevue/confirmationservice';
+import ToastService from 'primevue/toastservice';
+import './assets/styles.scss';
 
 const app = createApp(App)
 const pinia = createPinia()
 
 app.use(PrimeVue, {
-  theme: {
-    preset: Aura
-  }
+    theme: {
+        preset: Aura,
+        options: {
+            darkModeSelector: '.app-dark'
+        }
+    }
 });
+
+app.use(ToastService);
+app.use(ConfirmationService);
+
 app.use(pinia)
 app.use(router)
 app.use(plugins)

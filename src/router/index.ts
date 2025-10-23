@@ -1,20 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Error401 from '../views/401.vue'
-import Login from '../views/Login.vue';
-import Schedule from '../views/Schedule.vue';
+import EmptyPage from '../views/Empty.vue';
 
 const routes = [
   {
     path: '/',
     name: 'home',
-    component: Login,
-    meta: { requiresAuth: true }
-  },
-  {
-    path: '/schedule',
-    name: 'schedule',
-    component: Schedule,
-    meta: { requiresAuth: true }
+    component: EmptyPage,
+    meta: { requiresAuth: true },
   }
 ]
 
