@@ -2,41 +2,76 @@ import { createRouter, createWebHistory } from "vue-router";
 import EmptyPage from "../views/Empty.vue";
 
 const routes = [
+  // ==============================
+  // AUTH LAYOUT (tanpa sidebar/topbar)
+  // ==============================
+  {
+    path: "/auth",
+    component: () => import("../layout/AuthLayout.vue"),
+    children: [
+      {
+        path: "login",
+        name: "login",
+        component: () => import("../views/auth/Login.vue"),
+        meta: { requiresAuth: false }, // login tidak perlu auth
+      },
+      {
+        path: "error",
+        name: "error",
+        component: () => import("../views/auth/Error.vue"),
+        meta: { requiresAuth: false },
+      },
+      {
+        path: "access",
+        name: "access",
+        component: () => import("../views/auth/Access.vue"),
+        meta: { requiresAuth: false },
+      },
+    ],
+  },
+
+  // ==============================
+  // MAIN LAYOUT (dengan sidebar/topbar)
+  // ==============================
   {
     path: "/",
-    name: "home",
-    component: EmptyPage,
+    component: () => import("../layout/MainLayout.vue"),
     meta: { requiresAuth: true },
-  },
-  {
-    path: "/application-config/area",
-    name: "area",
-    component: () => import("../views/applicationconfig/AreaPage.vue"),
-    meta: { requiresAuth: true },
-  },
-  {
-    path: "/application-config/district",
-    name: "district",
-    component: () => import("../views/applicationconfig/DistrictPage.vue"),
-    meta: { requiresAuth: true },
-  },
-  {
-    path: "/application-config/property",
-    name: "property",
-    component: () => import("../views/applicationconfig/PropertyPage.vue"),
-    meta: { requiresAuth: true },
-  },
-   {
-    path: "/application-config/residence-type",
-    name: "residence-type",
-    component: () => import("../views/applicationconfig/ResidenceTypePage.vue"),
-    meta: { requiresAuth: true },
-  },
-  {
-    path: "/auth/login",
-    name: "login",
-    component: () => import("../views/auth/Login.vue"),
-    meta: { requiresAuth: true },
+    children: [
+      {
+        path: "",
+        name: "home",
+        component: EmptyPage,
+        meta: { requiresAuth: true },
+      },
+      {
+        path: "application-config/area",
+        name: "area",
+        component: () => import("../views/applicationconfig/AreaPage.vue"),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: "application-config/district",
+        name: "district",
+        component: () =>
+          import("../views/applicationconfig/DistrictPage.vue"),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: "application-config/property",
+        name: "property",
+        component: () =>
+          import("../views/applicationconfig/PropertyPage.vue"),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: "application-config/residence-type",
+        name: "residence-type",
+        component: () =>
+          import("../views/applicationconfig/ResidenceTypePage.vue"),
+        meta: { requiresAuth: true },
+      },
+    ],
   },
 ];
 
@@ -46,6 +81,10 @@ const router = createRouter({
   history: createWebHistory(baseURL),
   routes,
 });
+
+// ============================================================
+// ==============  ORIGINAL REMARKED GUARDS  ==================
+// ============================================================
 
 // Global navigation guard
 // router.beforeEach(async (to, from, next) => {
@@ -102,4 +141,5 @@ const router = createRouter({
 //     router.replace({ path: to.path, query: newQuery })
 //   }
 // })
+
 export default router;

@@ -1,78 +1,100 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
-import { useLayout } from './layout/composables/layout';
 import { computed, ref, watch } from 'vue';
+import { RouterView, useRoute } from 'vue-router';
+import { useLayout } from './layout/composables/layout';
+
+// ===== Layout components =====
 import AppFooter from './layout/AppFooter.vue';
 import AppSidebar from './layout/AppSidebar.vue';
 import AppTopbar from './layout/AppTopbar.vue';
 
+// ===== Auth layout (tanpa sidebar/topbar) =====
+import AuthLayout from './layout/AuthLayout.vue';
+
 const { layoutConfig, layoutState, isSidebarActive } = useLayout();
+const route = useRoute();
+const outsideClickListener = ref<((event: Event) => void) | null>(null);
 
-const outsideClickListener = ref();
+// ============================================================
+// Dynamic Layout Control — bedakan antara /auth dan lainnya
+// ============================================================
+const isAuthLayout = computed(() => route.path.startsWith('/auth'));
 
+// ============================================================
+// Sidebar Overlay Click Handling (tetap dipertahankan fungsinya)
+// ============================================================
 watch(isSidebarActive, (newVal) => {
-    if (newVal) {
-        bindOutsideClickListener();
-    } else {
-        unbindOutsideClickListener();
-    }
-});
-
-const containerClass = computed(() => {
-    return {
-        'layout-overlay': layoutConfig.menuMode === 'overlay',
-        'layout-static': layoutConfig.menuMode === 'static',
-        'layout-static-inactive': layoutState.staticMenuDesktopInactive && layoutConfig.menuMode === 'static',
-        'layout-overlay-active': layoutState.overlayMenuActive,
-        'layout-mobile-active': layoutState.staticMenuMobileActive
-    };
+  if (newVal) bindOutsideClickListener();
+  else unbindOutsideClickListener();
 });
 
 function bindOutsideClickListener() {
-    if (!outsideClickListener.value) {
-        outsideClickListener.value = (event: any) => {
-            if (isOutsideClicked(event)) {
-                layoutState.overlayMenuActive = false;
-                layoutState.staticMenuMobileActive = false;
-                layoutState.menuHoverActive = false;
-            }
-        };
-        document.addEventListener('click', outsideClickListener.value);
-    }
+  if (!outsideClickListener.value) {
+    outsideClickListener.value = (event: Event) => {
+      if (isOutsideClicked(event)) {
+        layoutState.overlayMenuActive = false;
+        layoutState.staticMenuMobileActive = false;
+        layoutState.menuHoverActive = false;
+      }
+    };
+    document.addEventListener('click', outsideClickListener.value);
+  }
 }
 
 function unbindOutsideClickListener() {
-    if (outsideClickListener.value) {
-        document.removeEventListener('click', outsideClickListener.value);
-        outsideClickListener.value = null;
-    }
+  if (outsideClickListener.value) {
+    document.removeEventListener('click', outsideClickListener.value);
+    outsideClickListener.value = null;
+  }
 }
 
-function isOutsideClicked(event:any) {
-    const sidebarEl = document.querySelector('.layout-sidebar');
-    const topbarEl = document.querySelector('.layout-menu-button');
+function isOutsideClicked(event: Event) {
+  const sidebarEl = document.querySelector('.layout-sidebar');
+  const topbarEl = document.querySelector('.layout-menu-button');
+  const target = event.target as HTMLElement;
 
-    return !(sidebarEl?.isSameNode(event.target) || sidebarEl?.contains(event.target) || topbarEl?.isSameNode(event.target) || topbarEl?.contains(event.target));
+  return !(
+    sidebarEl?.isSameNode(target) ||
+    sidebarEl?.contains(target) ||
+    topbarEl?.isSameNode(target) ||
+    topbarEl?.contains(target)
+  );
 }
+
+// ============================================================
+// Container Class Logic (tetap utuh seperti bawaanmu)
+// ============================================================
+const containerClass = computed(() => ({
+  'layout-overlay': layoutConfig.menuMode === 'overlay',
+  'layout-static': layoutConfig.menuMode === 'static',
+  'layout-static-inactive':
+    layoutState.staticMenuDesktopInactive && layoutConfig.menuMode === 'static',
+  'layout-overlay-active': layoutState.overlayMenuActive,
+  'layout-mobile-active': layoutState.staticMenuMobileActive,
+}));
 </script>
 
 <template>
-   <div class="layout-wrapper" :class="containerClass">
-        <app-topbar></app-topbar>
-        <app-sidebar></app-sidebar>
-        <div class="layout-main-container">
-            <div class="layout-main">
-                <RouterView />
-            </div>
-            <app-footer></app-footer>
-        </div>
-        <div class="layout-mask animate-fadein"></div>
-    </div>
-    <Toast />
-
-  <!-- <div class="app">
+  <!-- AUTH LAYOUT (tanpa sidebar & topbar) -->
+  <AuthLayout v-if="isAuthLayout">
     <RouterView />
-  </div> -->
+  </AuthLayout>
+
+  <!-- MAIN LAYOUT (dengan sidebar & topbar) -->
+  <div v-else class="layout-wrapper" :class="containerClass">
+    <AppTopbar />
+    <AppSidebar />
+
+    <div class="layout-main-container">
+      <div class="layout-main">
+        <RouterView />
+      </div>
+      <AppFooter />
+    </div>
+
+    <div class="layout-mask animate-fadein"></div>
+    <Toast />
+  </div>
 </template>
 
 <style scoped>
