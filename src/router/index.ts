@@ -32,6 +32,12 @@ const routes = [
     component: () => import("../views/applicationconfig/ResidenceTypePage.vue"),
     meta: { requiresAuth: true },
   },
+  {
+    path: "/auth/login",
+    name: "login",
+    component: () => import("../views/auth/Login.vue"),
+    meta: { requiresAuth: true },
+  },
 ];
 
 const baseURL = import.meta.env.VITE_BASE_URL || "";
