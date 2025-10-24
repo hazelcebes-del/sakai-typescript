@@ -9,12 +9,33 @@ const model = ref([
         items: [{ label: 'Dashboard', icon: 'pi pi-fw pi-home', to: '/' }]
     },
     {
-        label: 'Configuration',
+        label: 'Price Management',
+        icon: 'pi pi-fw pi-dollar',
         items: [
-            { label: 'Areas', icon: 'pi pi-fw pi-home', to: '/configuration' },
-            { label: 'Districts', icon: 'pi pi-fw pi-home', to: '/configuration' },
-            { label: 'Property', icon: 'pi pi-fw pi-home', to: '/configuration' },
-            { label: 'Residence Types', icon: 'pi pi-fw pi-home', to: '/configuration' },
+            {
+                label: 'Packages',
+                icon: 'pi pi-fw pi-box',
+                to: '/auth/login'
+            },
+            {
+                label: 'Specialize Pricing Rule',
+                icon: 'pi pi-fw pi-percentage',
+                to: '/auth/error'
+            },
+            {
+                label: 'Services Pricing Rule',
+                icon: 'pi pi-fw pi-tags',
+                to: '/auth/access'
+            }
+        ]
+    },
+    {
+        label: 'Application Configuration',
+        items: [
+            { label: 'Areas', icon: 'pi pi-fw pi-map', to: '/application-config/area' },
+            { label: 'Districts', icon: 'pi pi-fw pi-compass', to: '/application-config/district' },    
+            { label: 'Property', icon: 'pi pi-fw pi-home', to: '/application-config/property' },
+            { label: 'Residence Types', icon: 'pi pi-fw pi-building', to: '/application-config/residence-type' },
         ]
     },
 ]);

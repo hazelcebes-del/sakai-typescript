@@ -1,21 +1,45 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import EmptyPage from '../views/Empty.vue';
+import { createRouter, createWebHistory } from "vue-router";
+import EmptyPage from "../views/Empty.vue";
 
 const routes = [
   {
-    path: '/',
-    name: 'home',
+    path: "/",
+    name: "home",
     component: EmptyPage,
     meta: { requiresAuth: true },
-  }
-]
+  },
+  {
+    path: "/application-config/area",
+    name: "area",
+    component: () => import("../views/applicationconfig/AreaPage.vue"),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: "/application-config/district",
+    name: "district",
+    component: () => import("../views/applicationconfig/DistrictPage.vue"),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: "/application-config/property",
+    name: "property",
+    component: () => import("../views/applicationconfig/PropertyPage.vue"),
+    meta: { requiresAuth: true },
+  },
+   {
+    path: "/application-config/residence-type",
+    name: "residence-type",
+    component: () => import("../views/applicationconfig/ResidenceTypePage.vue"),
+    meta: { requiresAuth: true },
+  },
+];
 
-const baseURL = import.meta.env.VITE_BASE_URL || '';
+const baseURL = import.meta.env.VITE_BASE_URL || "";
 
 const router = createRouter({
   history: createWebHistory(baseURL),
-  routes
-})
+  routes,
+});
 
 // Global navigation guard
 // router.beforeEach(async (to, from, next) => {
@@ -24,9 +48,9 @@ const router = createRouter({
 //   // Initialize auth state on first navigation
 //   if (!authStore.isAuthenticated) {
 //     const access_code = to.query.access_code as string ?? sessionStorage.getItem('access_code');
-    
+
 //     await authStore.initializeAuth(access_code);
-//     sessionStorage.setItem('access_code', access_code); 
+//     sessionStorage.setItem('access_code', access_code);
 //   }
 
 //   //console.log(authStore.isLoggedIn, authStore.isAuthenticated);
@@ -72,4 +96,4 @@ const router = createRouter({
 //     router.replace({ path: to.path, query: newQuery })
 //   }
 // })
-export default router
+export default router;
